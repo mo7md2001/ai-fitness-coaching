@@ -89,6 +89,7 @@
     const log = store.get(K_LOG, []);
     $('#statSessions').textContent = log.length;
     $('#statStreak').textContent = streak(log);
+    const st2 = $('#statStreak2'); if (st2) st2.textContent = streak(log);
   }
 
   /* ---------------- exercises ---------------- */
