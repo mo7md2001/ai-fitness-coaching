@@ -21,14 +21,15 @@
     items.forEach(i => io.observe(i));
   }
 
-  function todayKey() { const d = new Date(); return d.toISOString().slice(0, 10); }
+  function dkey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function todayKey() { return dkey(new Date()); }
 
   function streak(log) {
     const days = new Set(log.map(s => s.date));
     let n = 0;
     const d = new Date();
     for (let i = 0; i < 60; i++) {
-      const k = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i).toISOString().slice(0, 10);
+      const k = dkey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - i));
       if (days.has(k)) n++;
       else if (i > 0) break;
     }
@@ -211,7 +212,7 @@
       log.push({ date: todayKey(), title, sets: done.size, exercises: items.length, at: Date.now() });
       store.set(K_LOG, log);
       $('#doneMsg').hidden = false;
-      $('#doneMsg').textContent = 'Session saved — ' + done.size + ' sets across ' + items.length + ' exercises.';
+      $('#doneMsg').textContent = 'Session saved — ' + done.size + (done.size === 1 ? ' set' : ' sets') + ' across ' + items.length + (items.length === 1 ? ' exercise' : ' exercises') + '.';
       $('#wFinish').disabled = true;
     });
   }
