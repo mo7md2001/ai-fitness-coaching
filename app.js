@@ -243,13 +243,13 @@
       const area = `M${pts[0][0]},${h - pad} L` + line.replace(/ /g, ' L') + ` L${pts[pts.length - 1][0]},${h - pad} Z`;
       $('#wChart').innerHTML = `
         <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#A8DC1E" stop-opacity=".35"/>
-          <stop offset="100%" stop-color="#A8DC1E" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#FF4A17" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#FF4A17" stop-opacity="0"/>
         </linearGradient></defs>
         <path d="${area}" fill="url(#g)"/>
-        <polyline points="${line}" fill="none" stroke="#10352A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-        ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#10352A" stroke-width="2.5"/>
-          <text x="${p[0]}" y="${p[1] - 12}" text-anchor="middle" font-size="11" font-family="Space Grotesk,sans-serif" fill="#2A302D">${weights[i].kg}</text>`).join('')}`;
+        <polyline points="${line}" fill="none" stroke="#FF4A17" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#FF4A17" stroke-width="2.5"/>
+          <text x="${p[0]}" y="${p[1] - 12}" text-anchor="middle" font-size="11" font-family="IBM Plex Mono,monospace" fill="#B9B4AA">${weights[i].kg}</text>`).join('')}`;
     }
     chart();
 
