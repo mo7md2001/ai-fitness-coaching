@@ -93,7 +93,8 @@ html[lang="ar"] .rail a[href="progress.html"]::after{content:"التقدم"}
 /* ---- RTL fixes ---- */
 html[dir="rtl"] .search input{padding:0 42px 0 14px}
 html[dir="rtl"] .search svg{left:auto;right:14px}
-html[dir="rtl"] .rail .mark{margin-right:0;margin-left:18px}
+/* the brand lockup is a unit: square, F, name - same order in both languages */
+html[dir="rtl"] .rail .mark{direction:ltr;margin-right:0;margin-left:18px}
 html[dir="rtl"] .hero .ph::after{background:linear-gradient(270deg,rgba(11,11,12,.55),transparent 55%)}
 html[dir="rtl"] table thead tr{text-align:right !important}
 html[dir="rtl"] .hero .eyebrow::before{order:2}
