@@ -114,3 +114,18 @@ html[lang="ar"] .lang button{font-family:'IBM Plex Sans Arabic',sans-serif;font-
   /* on a phone the rest timer belongs above the set list, not under it */
   body[data-page="workout"] .grid2>div:last-child{order:-1}
 }
+
+/* ---- numerals ---- */
+/* IBM Plex Sans Arabic carries a locale substitution that turns ASCII digits into
+   Arabic-Indic ones under lang="ar". This interface uses Latin digits everywhere,
+   so switch that substitution off for the whole Arabic page. */
+html[lang="ar"],
+html[lang="ar"] body,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea,
+html[lang="ar"] button,
+html[lang="ar"] b,
+html[lang="ar"] span{
+  font-feature-settings:"locl" 0;
+}
