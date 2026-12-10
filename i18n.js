@@ -140,6 +140,59 @@
     'Bodyweight over time': 'الوزن مع الوقت',
     'kg': 'كجم',
 
+    'About you': 'عنك',
+    'Your training': 'تمرينك',
+    'Food and cardio': 'الأكل والكارديو',
+    'Pace': 'الإيقاع',
+    'Gentle — slow and easy': 'هادي — بالراحة',
+    'Steady — balanced': 'منتظم — متوازن',
+    'Aggressive — fast': 'شديد — بسرعة',
+    'Session length': 'مدة الجلسة',
+    '30 minutes': '30 دقيقة',
+    '45 minutes': '45 دقيقة',
+    '60 minutes': '60 دقيقة',
+    '75 minutes': '75 دقيقة',
+    'Advanced': 'متقدم',
+    'Full gym': 'جيم كامل',
+    'Dumbbells and a bench': 'دمبل وبنش',
+    'Kettlebell and bodyweight': 'كيتل بل ووزن الجسم',
+    'Bodyweight only': 'وزن الجسم بس',
+    'Split': 'التقسيم',
+    'Auto — best fit': 'تلقائي — الأنسب',
+    'Full body': 'جسم كامل',
+    'Upper / lower': 'علوي / سفلي',
+    'Push / pull / legs': 'دفع / سحب / رجل',
+    'Diet style': 'نظام الأكل',
+    'Balanced': 'متوازن',
+    'High protein': 'بروتين عالي',
+    'Lower carb': 'كارب أقل',
+    'Cardio': 'كارديو',
+    'None': 'مفيش',
+    '1–2 sessions a week': 'جلسة أو اتنين في الأسبوع',
+    '3+ sessions a week': '3 جلسات أو أكتر في الأسبوع',
+    'Your plan': 'خطتك',
+    'Weekly change': 'التغيير الأسبوعي',
+    'Sessions': 'جلسات',
+    'Your week': 'أسبوعك',
+    'Fourteen choices. Nothing leaves the browser.': 'أربعتاشر اختيار. مفيش حاجة بتطلع من المتصفح.',
+    'Full body C': 'جسم كامل ج',
+    'Incline Push-Up': 'بوش أب مايل',
+    'Pike Push-Up': 'بوش أب بايك',
+    'Bodyweight Squat': 'سكوات وزن الجسم',
+    'Glute Bridge': 'جسر الحوض',
+    'Reverse Lunge': 'لانج للخلف',
+    'Inverted Row': 'سحب مقلوب',
+    'Superman Hold': 'سوبرمان ثابت',
+    'Dead Bug': 'ديد بق',
+    'Side Plank': 'بلانك جانبي',
+    'Bench Dip': 'غطس على البنش',
+    '12% to 26% off to cut, 8% to 18% on to build, scaled by the pace you pick': 'من 12% لـ 26% نقص للتنشيف، ومن 8% لـ 18% زيادة للتضخيم، على حسب الإيقاع',
+    'Adds 3% to 6% to maintenance before the target is set': 'بيزود من 3% لـ 6% على الثبات قبل ما الهدف يتحسب',
+    '1.9 to 2.4 g/kg depending on diet and goal': 'من 1.9 لـ 2.4 جم/كجم على حسب النظام والهدف',
+    '25% to 34% of calories depending on diet': 'من 25% لـ 34% من السعرات على حسب النظام',
+    'Whatever is left after protein and fat': 'اللي يفضل بعد البروتين والدهون',
+    'BMR × activity factor (1.2 to 1.725)': 'BMR × معامل النشاط (1.2 لـ 1.725)',
+
     'Push': 'دفع',
     'Pull': 'سحب',
     'Upper': 'علوي',
@@ -158,7 +211,10 @@
     [/^Set (\d+) of (\d+) · (.+) reps$/, function (m) { return 'سِت ' + m[1] + ' من ' + m[2] + ' · ' + m[3] + ' تكرار'; }],
     [/^(\d+) exercises · about (\d+) min$/, function (m) { return m[1] + ' تمرين · حوالي ' + m[2] + ' دقيقة'; }],
     [/^(\d+) sets? across (\d+) exercises?$/, function (m) { return m[1] + ' سِت في ' + m[2] + ' تمرين'; }],
-    [/^Session saved — (.+)$/, function (m) { return 'الجلسة اتحفظت — ' + tr(m[1]); }]
+    [/^Session saved — (.+)$/, function (m) { return 'الجلسة اتحفظت — ' + tr(m[1]); }],
+    [/^Day (\d+)$/, function (m) { return 'يوم ' + m[1]; }],
+    [/^([+\u2212-]?[\d.]+) kg \/ week$/, function (m) { return m[1] + ' كجم / أسبوع'; }],
+    [/^(\d+) min$/, function (m) { return m[1] + ' دقيقة'; }]
   ];
 
   function tr(str) {
@@ -187,7 +243,8 @@
     'Upper': [['Chest', 'صدر'], ['Back', 'ظهر'], ['Shoulders', 'كتف']],
     'Lower': [['Legs', 'رجل'], ['Core', 'بطن']],
     'Full body A': [['Legs', 'رجل'], ['Chest', 'صدر'], ['Back', 'ظهر']],
-    'Full body B': [['Legs', 'رجل'], ['Shoulders', 'كتف'], ['Core', 'بطن']]
+    'Full body B': [['Legs', 'رجل'], ['Shoulders', 'كتف'], ['Core', 'بطن']],
+    'Full body C': [['Legs', 'رجل'], ['Back', 'ظهر'], ['Core', 'بطن']]
   };
 
   function localiseData() {
@@ -199,14 +256,41 @@
     });
     if (typeof MUSCLES !== 'undefined') { for (var i = 0; i < MUSCLES.length; i++) { MUSCLES[i] = MUSCLE_AR[MUSCLES[i]] || MUSCLES[i]; } }
     if (typeof EQUIPMENT !== 'undefined') { for (var k = 0; k < EQUIPMENT.length; k++) { EQUIPMENT[k] = EQUIP_AR[EQUIPMENT[k]] || EQUIPMENT[k]; } }
-    window.sessionFor = function (splitName, level) {
+    var EQUIP_POOL_AR = {
+      full: null,
+      dumbbell: ['دمبل', 'كيتل بل', 'وزن الجسم'],
+      minimal: ['كيتل بل', 'وزن الجسم'],
+      body: ['وزن الجسم']
+    };
+    var SESSION_SIZE = { 30: 3, 45: 4, 60: 5, 75: 6 };
+    function levelOkAr(e, level) {
+      if (level === 'Advanced') return true;
+      if (level === 'Intermediate') return e.level !== 'Advanced';
+      return e.level === 'Beginner';
+    }
+    window.sessionFor = function (splitName, opts) {
+      if (typeof opts === 'string') opts = { level: opts };
+      opts = opts || {};
+      var level = opts.level || 'Beginner';
+      var allowed = EQUIP_POOL_AR[opts.equipment] || null;
+      var n = SESSION_SIZE[opts.length] || 5;
       var want = POOLS[splitName] || POOLS['Full body A'];
-      var picks = [];
-      want.forEach(function (pair) {
-        var list = EXERCISES.filter(function (e) { return e.muscle === pair[1] && (level === 'Intermediate' || e.level === 'Beginner'); });
-        if (list.length) picks.push(list[(splitName.length + pair[0].length) % list.length]);
+      var cands = EXERCISES.filter(function (e) {
+        return (!allowed || allowed.indexOf(e.equipment) > -1) && levelOkAr(e, level);
       });
-      return picks;
+      var picks = [];
+      want.forEach(function (pair, i) {
+        var list = cands.filter(function (e) { return e.muscle === pair[1]; });
+        if (list.length) picks.push(list[(splitName.length + pair[0].length + i) % list.length]);
+      });
+      var guard = 0;
+      while (picks.length < n && guard < 40) {
+        var pair = want[guard % want.length];
+        var list = cands.filter(function (e) { return e.muscle === pair[1] && picks.indexOf(e) === -1; });
+        if (list.length) picks.push(list[(splitName.length + picks.length) % list.length]);
+        guard++;
+      }
+      return picks.slice(0, n);
     };
   }
 
