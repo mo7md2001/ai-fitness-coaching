@@ -43,12 +43,24 @@
     const plan = store.get(K_PLAN, null);
 
     function paint(p) {
+      const opts = {
+        level: p.level || 'Beginner',
+        equipment: p.equipment || 'full',
+        length: p.length || 60
+      };
       $('#mKcal').textContent = fmt(p.kcal);
       $('#mProtein').textContent = p.protein;
       $('#mCarbs').textContent = p.carbs;
       $('#mFat').textContent = p.fat;
       $('#mDays').textContent = p.days;
-      $('#mSplit').textContent = p.split.join(' · ');
+      $('#mLen').textContent = (p.length || 60) + ' min';
+      $('#mEquip').textContent = optText(form, 'equipment', p.equipment || 'full');
+      $('#mTdee').textContent = fmt(p.tdee || p.bmr || 0);
+      const rate = typeof p.rate === 'number' ? p.rate : 0;
+      $('#mRate').textContent = (rate > 0 ? '+' : rate < 0 ? '−' : '') + Math.abs(rate).toFixed(2) + ' kg / week';
+      const uniq = [];
+      p.split.forEach(n => { if (uniq.indexOf(n) === -1) uniq.push(n); });
+      $('#mSplitName').textContent = uniq.join(' · ');
       $('#planTitle').textContent = p.goal === 'cut' ? 'Cutting plan' : p.goal === 'build' ? 'Building plan' : 'Maintenance plan';
       $('#planSub').textContent = p.days + ' sessions a week · ' + Math.round(p.kcal / 10) * 10 + ' kcal target';
       const total = p.protein * 4 + p.carbs * 4 + p.fat * 9;
@@ -56,8 +68,13 @@
       $('#barP').style.width = pct(p.protein * 4) + '%';
       $('#barC').style.width = pct(p.carbs * 4) + '%';
       $('#barF').style.width = pct(p.fat * 9) + '%';
+      $('#pP').textContent = pct(p.protein * 4) + '%';
+      $('#pC').textContent = pct(p.carbs * 4) + '%';
+      $('#pF').textContent = pct(p.fat * 9) + '%';
+      $('#weekList').innerHTML = p.split.map((n, i) =>
+        '<li class="' + (i === 0 ? 'on' : '') + '"><span class="d">Day ' + (i + 1) + '</span><b>' + n + '</b></li>').join('');
       $('#todaySession').textContent = p.split[0];
-      const list = sessionFor(p.split[0], p.level || 'Beginner');
+      const list = sessionFor(p.split[0], opts);
       $('#todayList').innerHTML = list.map(e => `
         <li>
           <span class="dot"></span>
@@ -68,15 +85,22 @@
       $('#onboard').hidden = true;
     }
 
+    function optText(f, name, val) {
+      const sel = f.querySelector('[name="' + name + '"]');
+      const o = sel && sel.querySelector('option[value="' + val + '"]');
+      return o ? o.textContent.trim() : val;
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(form);
       const p = buildPlan({
         sex: fd.get('sex'), age: +fd.get('age'), cm: +fd.get('cm'), kg: +fd.get('kg'),
-        activity: fd.get('activity'), goal: fd.get('goal'), days: +fd.get('days'),
-        level: fd.get('level')
+        activity: fd.get('activity'), goal: fd.get('goal'), pace: fd.get('pace'),
+        days: +fd.get('days'), length: +fd.get('length'), level: fd.get('level'),
+        equipment: fd.get('equipment'), splitPref: fd.get('splitPref'),
+        diet: fd.get('diet'), cardio: fd.get('cardio')
       });
-      p.goal = fd.get('goal'); p.level = fd.get('level');
       store.set(K_PLAN, p);
       paint(p);
       out.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -149,7 +173,9 @@
       title = items[0].name;
     } else {
       const splitName = plan ? plan.split[0] : 'Full body A';
-      items = sessionFor(splitName, plan ? plan.level : 'Beginner');
+      items = sessionFor(splitName, plan
+        ? { level: plan.level || 'Beginner', equipment: plan.equipment || 'full', length: plan.length || 60 }
+        : { level: 'Beginner' });
       title = splitName;
     }
     $('#wTitle').textContent = title;
