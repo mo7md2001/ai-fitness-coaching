@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Public+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+/* Direction A — modern grotesque.
+   Display: Archivo Black. Text: Public Sans. Numbers: IBM Plex Mono (kept).
+   Arabic companion: IBM Plex Sans Arabic, so the Arabic headings sit at 700
+   and read as the same weight of voice as the Latin. */
+
+html body,
+html body input,
+html body select,
+html body textarea,
+html body button{
+  font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif !important;
+}
+
+h1,h2,h3,h4,
+.topbar h1,.hero h2,.plan-head h2,.timer .t,.metric b,.rail .mark{
+  font-family:'Archivo Black',Impact,sans-serif !important;
+  font-weight:400 !important;
+  text-transform:none !important;
+  letter-spacing:-.025em !important;
+  line-height:1.02 !important;
+}
+
+.num,.metric b.num,.macro b,
+.label,.who,.topbar .sub,.hero .eyebrow,
+.ex .meta,.ex .foot span,.ex .foot b,.tag,
+.chips button,.chips a,
+.timer .l,.timer .row button,
+.setlist .dot,.setlist .n span,.setlist .w,
+.metric span,.fld>span,.seg button,table.log th,.tabs a{
+  font-family:'IBM Plex Mono',ui-monospace,monospace !important;
+}
+
+/* ---- Arabic: same hierarchy, Arabic faces ---- */
+html[lang="ar"] body,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea,
+html[lang="ar"] button{
+  font-family:'IBM Plex Sans Arabic','Public Sans',sans-serif !important;
+}
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] .topbar h1,
+html[lang="ar"] .hero h2,
+html[lang="ar"] .plan-head h2,
+html[lang="ar"] .timer .t,
+html[lang="ar"] .metric b{
+  font-family:'IBM Plex Sans Arabic',sans-serif !important;
+  font-weight:700 !important;
+  letter-spacing:0 !important;
+  line-height:1.22 !important;
+}
+html[lang="ar"] .label,
+html[lang="ar"] .who,
+html[lang="ar"] .topbar .sub,
+html[lang="ar"] .hero .eyebrow,
+html[lang="ar"] .ex .meta,
+html[lang="ar"] .ex .foot span,
+html[lang="ar"] .tag,
+html[lang="ar"] .chips button,
+html[lang="ar"] .metric span,
+html[lang="ar"] .fld>span,
+html[lang="ar"] .seg button,
+html[lang="ar"] .setlist .n span,
+html[lang="ar"] .timer .l,
+html[lang="ar"] .timer .row button,
+html[lang="ar"] table.log th,
+html[lang="ar"] .tabs a{
+  font-family:'IBM Plex Sans Arabic',sans-serif !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+html[lang="ar"] .num,
+html[lang="ar"] .macro b,
+html[lang="ar"] .setlist .w,
+html[lang="ar"] .setlist .dot{
+  font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace !important;
+  letter-spacing:0 !important;
+}
+
+
+/* the desktop rail labels are CSS content, so they need their own Arabic */
+html[lang="ar"] .rail a{font-family:'IBM Plex Sans Arabic',sans-serif !important;letter-spacing:0 !important;text-transform:none !important;font-size:12px}
+html[lang="ar"] .rail a[href="index.html"]::after{content:"النهاردة"}
+html[lang="ar"] .rail a[href="exercises.html"]::after{content:"التمارين"}
+html[lang="ar"] .rail a[href="workout.html"]::after{content:"الجلسة"}
+html[lang="ar"] .rail a[href="progress.html"]::after{content:"التقدم"}
+
+/* ---- RTL fixes ---- */
+html[dir="rtl"] .search input{padding:0 42px 0 14px}
+html[dir="rtl"] .search svg{left:auto;right:14px}
+html[dir="rtl"] .rail .mark{margin-right:0;margin-left:18px}
+html[dir="rtl"] .hero .ph::after{background:linear-gradient(270deg,rgba(11,11,12,.55),transparent 55%)}
+html[dir="rtl"] table thead tr{text-align:right !important}
+html[dir="rtl"] .hero .eyebrow::before{order:2}
+html[dir="rtl"] .hero h2{max-width:20ch}
+
+/* ---- language switch ---- */
+.lang{display:inline-flex;align-items:center;border:1px solid var(--line);align-self:center}
+.lang button{
+  border:0;background:none;color:var(--muted);
+  font-family:'IBM Plex Mono','IBM Plex Sans Arabic',monospace;font-size:11px;letter-spacing:.08em;
+  padding:9px 13px;line-height:1;text-transform:uppercase;min-width:38px;
+}
+.lang button[aria-pressed="true"]{background:var(--lime);color:#0B0B0C}
+html[lang="ar"] .lang button{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12px;letter-spacing:0;text-transform:none;padding:7px 12px}
+@media (max-width:640px){
+  .lang{margin-inline-start:auto}
+  /* on a phone the rest timer belongs above the set list, not under it */
+  body[data-page="workout"] .grid2>div:last-child{order:-1}
+}
