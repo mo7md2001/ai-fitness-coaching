@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Public+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="premium.css?v=1">
 </head>
 <body data-page="home">
 <div class="shell">
@@ -60,91 +61,185 @@
       <div class="metrics rv">
         <div class="metric"><b class="num" id="statSessions">0</b><span>Sessions logged</span></div>
         <div class="metric"><b class="num" id="statStreak2">0</b><span>Day streak</span></div>
-        <div class="metric"><b class="num">14</b><span>Exercises in library</span></div>
-        <div class="metric"><b class="num">4</b><span>Muscle groups</span></div>
+        <div class="metric"><b class="num">24</b><span>Exercises in library</span></div>
+        <div class="metric"><b class="num">6</b><span>Muscle groups</span></div>
       </div>
 
       <div id="onboard" class="panel rv">
         <h2>Build your plan</h2>
-        <p class="hint">Six fields. Nothing leaves the browser.</p>
+        <p class="hint">Fourteen choices. Nothing leaves the browser.</p>
         <form id="planForm">
-          <div class="form-row">
-            <label class="fld"><span>Sex</span>
-              <div class="seg" id="sexSeg">
-                <button type="button" class="on" data-v="male">Male</button>
-                <button type="button" data-v="female">Female</button>
+          <div class="fgrid">
+
+            <div class="fsec">
+              <span class="fsec-t">About you</span>
+              <div class="form-row">
+                <label class="fld"><span>Sex</span>
+                  <div class="seg" id="sexSeg">
+                    <button type="button" class="on" data-v="male">Male</button>
+                    <button type="button" data-v="female">Female</button>
+                  </div>
+                  <input type="hidden" name="sex" value="male">
+                </label>
+                <label class="fld"><span>Age</span><input name="age" type="number" value="25" min="14" max="80" required></label>
               </div>
-              <input type="hidden" name="sex" value="male">
-            </label>
-            <label class="fld"><span>Age</span><input name="age" type="number" value="25" min="14" max="80" required></label>
+              <div class="form-row">
+                <label class="fld"><span>Height (cm)</span><input name="cm" type="number" value="178" min="120" max="220" required></label>
+                <label class="fld"><span>Weight (kg)</span><input name="kg" type="number" value="80" min="35" max="220" step="0.1" required></label>
+              </div>
+              <div class="form-row one">
+                <label class="fld"><span>Activity</span>
+                  <select name="activity">
+                    <option value="sedentary">Desk job, little walking</option>
+                    <option value="light">Light — 1-2 workouts a week</option>
+                    <option value="moderate" selected>Moderate — 3-4 workouts a week</option>
+                    <option value="high">High — 5+ or on your feet all day</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="fsec">
+              <span class="fsec-t">Your training</span>
+              <div class="form-row">
+                <label class="fld"><span>Goal</span>
+                  <select name="goal">
+                    <option value="cut">Cut — lose fat</option>
+                    <option value="maintain" selected>Maintain</option>
+                    <option value="build">Build — add muscle</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Pace</span>
+                  <select name="pace">
+                    <option value="gentle">Gentle — slow and easy</option>
+                    <option value="steady" selected>Steady — balanced</option>
+                    <option value="aggressive">Aggressive — fast</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="fld"><span>Days a week</span>
+                  <select name="days">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Session length</span>
+                  <select name="length">
+                    <option value="30">30 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60" selected>60 minutes</option>
+                    <option value="75">75 minutes</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="fld"><span>Experience</span>
+                  <select name="level">
+                    <option value="Beginner" selected>Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Equipment</span>
+                  <select name="equipment">
+                    <option value="full" selected>Full gym</option>
+                    <option value="dumbbell">Dumbbells and a bench</option>
+                    <option value="minimal">Kettlebell and bodyweight</option>
+                    <option value="body">Bodyweight only</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row one">
+                <label class="fld"><span>Split</span>
+                  <select name="splitPref">
+                    <option value="auto" selected>Auto — best fit</option>
+                    <option value="full">Full body</option>
+                    <option value="upper">Upper / lower</option>
+                    <option value="ppl">Push / pull / legs</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="fsec">
+              <span class="fsec-t">Food and cardio</span>
+              <div class="form-row">
+                <label class="fld"><span>Diet style</span>
+                  <select name="diet">
+                    <option value="balanced" selected>Balanced</option>
+                    <option value="high">High protein</option>
+                    <option value="low">Lower carb</option>
+                  </select>
+                </label>
+                <label class="fld"><span>Cardio</span>
+                  <select name="cardio">
+                    <option value="none">None</option>
+                    <option value="some" selected>1–2 sessions a week</option>
+                    <option value="many">3+ sessions a week</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
           </div>
-          <div class="form-row">
-            <label class="fld"><span>Height (cm)</span><input name="cm" type="number" value="178" min="120" max="220" required></label>
-            <label class="fld"><span>Weight (kg)</span><input name="kg" type="number" value="80" min="35" max="220" step="0.1" required></label>
-          </div>
-          <div class="form-row">
-            <label class="fld"><span>Activity</span>
-              <select name="activity">
-                <option value="sedentary">Desk job, little walking</option>
-                <option value="light">Light — 1-2 workouts a week</option>
-                <option value="moderate" selected>Moderate — 3-4 workouts a week</option>
-                <option value="high">High — 5+ or on your feet all day</option>
-              </select>
-            </label>
-            <label class="fld"><span>Goal</span>
-              <select name="goal">
-                <option value="cut">Cut — lose fat</option>
-                <option value="maintain" selected>Maintain</option>
-                <option value="build">Build — add muscle</option>
-              </select>
-            </label>
-          </div>
-          <div class="form-row">
-            <label class="fld"><span>Days a week</span>
-              <select name="days">
-                <option value="2">2</option>
-                <option value="3" selected>3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-              </select>
-            </label>
-            <label class="fld"><span>Experience</span>
-              <select name="level">
-                <option value="Beginner" selected>Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-              </select>
-            </label>
-          </div>
-          <button class="btn block lime" type="submit" style="margin-top:6px">Generate my plan</button>
+          <button class="btn block lime" type="submit">Generate my plan</button>
         </form>
       </div>
 
       <div id="planOut" hidden>
-        <div class="panel rv">
-          <div class="plan-head">
-            <div>
-              <h2 id="planTitle">Maintenance plan</h2>
-              <p id="planSub">—</p>
-            </div>
+        <section class="pcard rv">
+          <div class="pc-top">
+            <span class="pc-eyebrow">Your plan</span>
             <button class="btn ghost" id="editPlan" type="button">Edit inputs</button>
           </div>
-          <div class="macros">
-            <div class="macro"><b class="num" id="mKcal">0</b><span>kcal / day</span></div>
-            <div class="macro"><b class="num" id="mProtein">0</b><span>g protein</span></div>
-            <div class="macro"><b class="num" id="mCarbs">0</b><span>g carbs</span></div>
-            <div class="macro"><b class="num" id="mFat">0</b><span>g fat</span></div>
-          </div>
-          <div class="bar" style="margin-top:16px"><i id="barP" style="background:#10352A"></i></div>
-          <div class="bar" style="margin-top:5px"><i id="barC" style="background:#A8DC1E"></i></div>
-          <div class="bar" style="margin-top:5px"><i id="barF" style="background:#DCDFD6"></i></div>
-          <div style="display:flex;gap:18px;margin-top:10px;font-size:11.5px;color:var(--muted)">
-            <span>Protein</span><span>Carbs</span><span>Fat</span>
-            <span style="margin-inline-start:auto"><b class="num" id="mDays">3</b> sessions · <span id="mSplit">Push · Pull · Legs</span></span>
-          </div>
-        </div>
+          <h2 class="pc-title" id="planTitle">Maintenance plan</h2>
+          <p class="pc-sub" id="planSub">—</p>
 
-        <div class="panel rv">
-          <div class="plan-head" style="margin-bottom:10px">
+          <div class="pc-hero">
+            <div class="pc-kcal"><b class="num" id="mKcal">0</b><span>kcal / day</span></div>
+            <div class="pc-hero-side">
+              <div class="pc-kv"><span>Maintenance</span><b class="num" id="mTdee">0</b></div>
+              <div class="pc-kv"><span>Weekly change</span><b class="num" id="mRate">0 kg / week</b></div>
+            </div>
+          </div>
+
+          <div class="pc-macros">
+            <div class="pc-macro">
+              <div class="pc-mh"><span>Protein</span><b class="num" id="mProtein">0</b></div>
+              <span class="pc-mp" id="pP">0%</span>
+              <div class="pc-track p"><i id="barP"></i></div>
+            </div>
+            <div class="pc-macro">
+              <div class="pc-mh"><span>Carbs</span><b class="num" id="mCarbs">0</b></div>
+              <span class="pc-mp" id="pC">0%</span>
+              <div class="pc-track c"><i id="barC"></i></div>
+            </div>
+            <div class="pc-macro">
+              <div class="pc-mh"><span>Fat</span><b class="num" id="mFat">0</b></div>
+              <span class="pc-mp" id="pF">0%</span>
+              <div class="pc-track f"><i id="barF"></i></div>
+            </div>
+          </div>
+
+          <div class="pc-stats">
+            <div><span>Sessions</span><b class="num" id="mDays">3</b></div>
+            <div><span>Session length</span><b class="num" id="mLen">60 min</b></div>
+            <div><span>Split</span><b id="mSplitName">Push · Pull · Legs</b></div>
+            <div><span>Equipment</span><b id="mEquip">Full gym</b></div>
+          </div>
+
+          <div class="pc-week">
+            <span class="pc-eyebrow">Your week</span>
+            <ol class="pc-days" id="weekList"></ol>
+          </div>
+        </section>
+
+        <div class="panel rv pc-session">
+          <div class="plan-head">
             <div>
               <h2>Today — <span id="todaySession">Full body A</span></h2>
               <p>The first session of your split. Open it to track sets.</p>
@@ -162,8 +257,11 @@
           <tbody>
             <tr><td style="border:0;color:var(--muted)">BMR</td><td style="border:0">Mifflin-St Jeor: 10 × kg + 6.25 × cm − 5 × age ± 5</td></tr>
             <tr><td style="border:0;color:var(--muted)">Maintenance</td><td style="border:0">BMR × activity factor (1.2 to 1.725)</td></tr>
-            <tr><td style="border:0;color:var(--muted)">Target</td><td style="border:0">−18% to cut, +12% to build, unchanged to maintain</td></tr>
-            <tr><td style="border:0;color:var(--muted)">Protein</td><td style="border:0">1.9 g/kg, or 2.2 g/kg on a cut</td></tr>
+            <tr><td style="border:0;color:var(--muted)">Target</td><td style="border:0">12% to 26% off to cut, 8% to 18% on to build, scaled by the pace you pick</td></tr>
+            <tr><td style="border:0;color:var(--muted)">Cardio</td><td style="border:0">Adds 3% to 6% to maintenance before the target is set</td></tr>
+            <tr><td style="border:0;color:var(--muted)">Protein</td><td style="border:0">1.9 to 2.4 g/kg depending on diet and goal</td></tr>
+            <tr><td style="border:0;color:var(--muted)">Fat</td><td style="border:0">25% to 34% of calories depending on diet</td></tr>
+            <tr><td style="border:0;color:var(--muted)">Carbs</td><td style="border:0">Whatever is left after protein and fat</td></tr>
           </tbody>
         </table>
       </div>
@@ -180,8 +278,8 @@
 
 <script src="imgs-a.js"></script>
 <script src="imgs-b.js"></script>
-<script src="data.js"></script>
-<script src="app.js?v=3"></script>
-<script src="i18n.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=4"></script>
+<script src="i18n.js?v=2"></script>
 </body>
 </html>
