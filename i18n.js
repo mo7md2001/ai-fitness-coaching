@@ -213,7 +213,7 @@
     [/^(\d+) sets? across (\d+) exercises?$/, function (m) { return m[1] + ' سِت في ' + m[2] + ' تمرين'; }],
     [/^Session saved — (.+)$/, function (m) { return 'الجلسة اتحفظت — ' + tr(m[1]); }],
     [/^Day (\d+)$/, function (m) { return 'يوم ' + m[1]; }],
-    [/^([+\u2212-]?[\d.]+) kg \/ week$/, function (m) { return m[1] + ' كجم / أسبوع'; }],
+    [/^([+\u2212-]?[\d.]+) kg \/ week$/, function (m) { return '\u2066' + m[1] + '\u2069 كجم / أسبوع'; }],
     [/^(\d+) min$/, function (m) { return m[1] + ' دقيقة'; }]
   ];
 
