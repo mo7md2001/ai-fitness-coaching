@@ -10,6 +10,7 @@
 .fsec-t{display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
 
 /* ---- the plan ---- */
+#planOut{scroll-margin-block-start:70px}
 .pcard{
   position:relative;overflow:hidden;
   background:linear-gradient(155deg,#18181C 0%,#111113 55%,#0C0C0E 100%);
